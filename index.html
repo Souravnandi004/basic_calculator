@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glass Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1 style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: rgb(238, 194, 35); text-align: center; margin-bottom: 20px;">Basic Calculator</h1>
+  <div class="calculator">
+    <div id="display" class="display">0</div>
+    <div class="buttons">
+      <button class="btn-clear">AC</button>
+      <button class="btn-del">DEL</button>
+      <button class="btn-op">/</button>
+      <button class="btn-op">*</button>
+
+      <button>7</button>
+      <button>8</button>
+      <button>9</button>
+      <button class="btn-op">-</button>
+
+      <button>4</button>
+      <button>5</button>
+      <button>6</button>
+      <button class="btn-op">+</button>
+
+      <button>1</button>
+      <button>2</button>
+      <button>3</button>
+      <button class="btn-equal">=</button>
+
+      <button class="btn-zero">0</button>
+      <button>.</button>
+    </div>
+  </div>
+    </div>
+
+  <script>
+    const display = document.getElementById("display");
+    const buttons = document.querySelectorAll("button");
+    let currentInput = "0";
+    let shouldResetDisplay = false;
+
+
+    function updateDisplay() {
+      display.textContent = currentInput;
+    }
+
+   
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        const value = button.textContent;
+
+        if (value === "AC") {
+          
+          currentInput = "0";
+        } else if (value === "DEL") {
+          
+          if (currentInput.length > 1) {
+            currentInput = currentInput.slice(0, -1);
+          } else {
+            currentInput = "0";
+          }
+        } else if (value === "=") {
+          
+          try {
+         
+            const expression = currentInput.replace(/×/g, '*');
+            currentInput = eval(expression).toString();
+          } catch {
+            currentInput = "Error";
+          }
+          shouldResetDisplay = true;
+        } else {
+          
+          if (currentInput === "0" || currentInput === "Error" || shouldResetDisplay) {
+            currentInput = value;
+            shouldResetDisplay = false;
+          } else {
+         
+            if (value === "*") {
+              currentInput += "×";
+            } else {
+              currentInput += value;
+            }
+          }
+        }
+        
+        updateDisplay();
+      });
+    });
+
+   
+    document.addEventListener("keydown", (event) => {
+      const key = event.key;
+      
+      if (key >= "0" && key <= "9") {
+        
+        document.querySelector(`button:contains(${key})`).click();
+      } else if (key === ".") {
+        
+        document.querySelector("button:contains(.)").click();
+      } else if (key === "+" || key === "-" || key === "*" || key === "/") {
+       
+        document.querySelector(`button:contains(${key})`).click();
+      } else if (key === "Enter" || key === "=") {
+        
+        document.querySelector(".btn-equal").click();
+      } else if (key === "Escape" || key === "Delete") {
+        
+        document.querySelector(".btn-clear").click();
+      } else if (key === "Backspace") {
+        
+        document.querySelector(".btn-del").click();
+      }
+    });
+
+    
+    document.querySelectorAll("button").forEach(btn => {
+      btn.contains = function(text) {
+        return this.textContent === text;
+      };
+    });
+  </script>
+</body>
+</html>
